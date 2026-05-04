@@ -5,6 +5,11 @@ SCRIPTPATH=$(cd "$(dirname "$0")" > /dev/null; pwd -P)
 SOURCE_DIR=$(cd "$SCRIPTPATH" > /dev/null; cd ../.. > /dev/null; pwd -P)
 DATA_DIR="$SOURCE_DIR/data/postgres"
 PLUGINS_DIR="$SOURCE_DIR/plugins"
+HOST_PUMA_PORT="${DISCOURSE_DOCKER_PUMA_PORT:-3000}"
+HOST_EMBER_PORT="${DISCOURSE_DOCKER_EMBER_PORT:-4200}"
+HOST_MAILHOG_PORT="${DISCOURSE_DOCKER_MAILHOG_PORT:-8025}"
+HOST_UNICORN_PORT="${DISCOURSE_DOCKER_UNICORN_PORT:-9292}"
+HOST_PROM_PORT="${DISCOURSE_DOCKER_PROM_PORT:-9405}"
 
 show_help() {
 cat <<EOF
@@ -99,11 +104,11 @@ else
 fi
 
 docker run -d \
-    -p $local_publish:8025:8025 \
-    -p $local_publish:3000:3000 \
-    -p $local_publish:4200:4200 \
-    -p $local_publish:9292:9292 \
-    -p $local_publish:9405:9405 \
+    -p $local_publish:${HOST_MAILHOG_PORT}:8025 \
+    -p $local_publish:${HOST_PUMA_PORT}:3000 \
+    -p $local_publish:${HOST_EMBER_PORT}:4200 \
+    -p $local_publish:${HOST_UNICORN_PORT}:9292 \
+    -p $local_publish:${HOST_PROM_PORT}:9405 \
     -v "$DATA_DIR:/shared/postgres_data:delegated" \
     -v "$SOURCE_DIR:/src:delegated" \
     -e UNICORN_BIND_ALL=true \
@@ -129,4 +134,3 @@ if [ "${initialize}" = "initialize" ]; then
     echo "Creating admin user..."
     "${SCRIPTPATH}/rake" admin:create
 fi
-

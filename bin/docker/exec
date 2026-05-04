@@ -1,7 +1,12 @@
 #!/bin/bash
 
+TTY_FLAGS="-i"
+if [ -t 0 ] && [ -t 1 ]; then
+  TTY_FLAGS="-it"
+fi
+
 exec docker exec \
-  -it \
+  ${TTY_FLAGS} \
   -u discourse:discourse \
   -w '/src' \
   -e RUBY_GLOBAL_METHOD_CACHE_SIZE=131072 \

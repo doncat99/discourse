@@ -4,9 +4,15 @@ import DButton from "discourse/components/d-button";
 
 export default class AuthButtons extends Component {
   @service header;
+  @service siteSettings;
+
+  get hideAuthButtons() {
+    return this.siteSettings.enable_discourse_connect;
+  }
 
   get showSignupButton() {
     return (
+      !this.hideAuthButtons &&
       this.args.canSignUp &&
       !this.header.headerButtonsHidden.includes("signup") &&
       !this.args.topicInfoVisible
@@ -14,7 +20,7 @@ export default class AuthButtons extends Component {
   }
 
   get showLoginButton() {
-    return !this.header.headerButtonsHidden.includes("login");
+    return !this.hideAuthButtons && !this.header.headerButtonsHidden.includes("login");
   }
 
   <template>

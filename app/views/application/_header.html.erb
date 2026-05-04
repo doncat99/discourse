@@ -17,7 +17,7 @@
           </a>
         </div>
         <div class="panel clearfix">
-          <%- unless current_user || local_assigns[:hide_auth_buttons] %>
+          <%- unless current_user || local_assigns[:hide_auth_buttons] || SiteSetting.enable_discourse_connect %>
             <span class='header-buttons'>
               <span class='auth-buttons'>
                 <%- if can_sign_up? %>
